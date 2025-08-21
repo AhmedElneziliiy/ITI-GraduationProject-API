@@ -1,49 +1,97 @@
-EgyptTrip API
-A RESTful API built with ASP.NET Core to manage tourism bookings in Egypt, enabling secure payments, booking management, and photo integration for hotels, tour packages, and guides.
-Table of Contents
+Perfect 👍 I’ll format your text into a **beautiful `README.md` layout** with bold titles, proper Markdown headings, lists, and code blocks so it looks professional on GitHub.
 
-Overview
-Features
-Tech Stack
-Setup Instructions
-Testing the API
-Project Structure
-License
+Here’s the formatted version:
 
-Overview
-The EgyptTrip API powers a tourism booking platform, allowing users to book hotels, tour packages, and guides with secure USD-based payment processing via Stripe. It leverages a modular architecture with Entity Framework Core for database operations, Cloudinary for image management, and JWT authentication for secure access. The API is designed for scalability, reliability, and ease of maintenance, with custom middleware for error handling and rate limiting.
-Features
+````markdown
+# 🌍 EgyptTrip API
 
-Secure Payment Processing: Integrates Stripe PaymentIntents API to process USD payments for bookings, tied to the Booking entity with robust validation and user authorization.
-Booking Management: Handles bookings for hotels, rooms, tour packages, and guides, stored in a SQL Server database.
-Photo Management: Uses Cloudinary to upload and retrieve images for hotels, tour packages, and guides.
-Authentication & Authorization: Implements JWT-based authentication with role-based access (e.g., Tourist role for payment endpoints).
-Error Handling & Rate Limiting: Features custom middleware for standardized error responses (e.g., { "Errors": ["message"] }) and API rate limiting.
-Modular Design: Organizes code with separated services, repositories, and DTOs (e.g., PaymentDtos.cs) for maintainability and scalability.
+A **RESTful API** built with **ASP.NET Core** to manage tourism bookings in Egypt.  
+It enables **secure payments**, **booking management**, and **photo integration** for **hotels**, **tour packages**, and **guides**.
 
-Tech Stack
+---
 
-Framework: ASP.NET Core
-Database: SQL Server with Entity Framework Core
-Payment Processing: Stripe API
-Image Storage: Cloudinary
-Authentication: ASP.NET Core Identity with JWT
-Mapping: AutoMapper
-API Documentation: Swagger (Swashbuckle)
-Dependencies: Stripe.net (v41.27.0), Microsoft.EntityFrameworkCore
+## 📑 Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Setup Instructions](#setup-instructions)
+- [Testing the API](#testing-the-api)
+- [Project Structure](#project-structure)
+- [License](#license)
 
-Setup Instructions
+---
 
-Clone the Repository:
+## 📌 Overview
+The **EgyptTrip API** powers a tourism booking platform, allowing users to book hotels, tour packages, and guides with **secure USD-based payment processing** via **Stripe**.  
+
+It leverages a modular architecture with:
+- **Entity Framework Core** for database operations  
+- **Cloudinary** for image management  
+- **JWT authentication** for secure access  
+- **Custom middleware** for error handling & rate limiting  
+
+Designed for **scalability, reliability, and ease of maintenance**.
+
+---
+
+## ✨ Features
+- **Secure Payment Processing**  
+  - Integrates **Stripe PaymentIntents API** to process USD payments for bookings.  
+  - Payments tied to the `Booking` entity with robust validation & authorization.  
+
+- **Booking Management**  
+  - Handles bookings for hotels, rooms, tour packages, and guides.  
+  - Stored in **SQL Server** database.  
+
+- **Photo Management**  
+  - Uses **Cloudinary** to upload & retrieve images for hotels, tours & guides.  
+
+- **Authentication & Authorization**  
+  - JWT-based authentication with **role-based access** (e.g., *Tourist role* for payments).  
+
+- **Error Handling & Rate Limiting**  
+  - Custom middleware for standardized error responses:  
+    ```json
+    { "Errors": ["message"] }
+    ```  
+
+- **Modular Design**  
+  - Organized with separated services, repositories, and DTOs  
+  - Example: `PaymentDtos.cs`
+
+---
+
+## 🛠 Tech Stack
+- **Framework:** ASP.NET Core  
+- **Database:** SQL Server + Entity Framework Core  
+- **Payment Processing:** Stripe API  
+- **Image Storage:** Cloudinary  
+- **Authentication:** ASP.NET Core Identity + JWT  
+- **Mapping:** AutoMapper  
+- **API Documentation:** Swagger (Swashbuckle)  
+- **Dependencies:** Stripe.net (v41.27.0), Microsoft.EntityFrameworkCore  
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone the Repository
+```bash
 git clone https://github.com/yourusername/EgyptTrip-API.git
 cd EgyptTrip-API
+````
 
+### 2️⃣ Install Dependencies
 
-Install Dependencies:
+```bash
 dotnet restore
+```
 
+### 3️⃣ Configure `appsettings.json`
 
-Configure appsettings.json:Update the following sections with your credentials:
+Update with your credentials:
+
+```json
 {
   "ConnectionStrings": {
     "DefaultConnection": "<your_connection_string>"
@@ -63,66 +111,106 @@ Configure appsettings.json:Update the following sections with your credentials:
     "Audience": "<your_audience>"
   }
 }
+```
 
+### 4️⃣ Apply Database Migrations
 
-Apply Database Migrations:
+```bash
 dotnet ef database update
+```
 
+### 5️⃣ Run the API
 
-Run the API:
+```bash
 dotnet run
+```
 
+### 6️⃣ Access Swagger UI
 
-Access Swagger UI:Open https://localhost:7097/swagger (adjust port if needed) to explore and test endpoints.
+Visit:
+👉 [https://localhost:7097/swagger](https://localhost:7097/swagger) (adjust port if needed)
 
+---
 
-Testing the API
+## 🧪 Testing the API
 
-Swagger UI: Navigate to https://localhost:7097/swagger to test endpoints interactively.
+### 🔹 Swagger UI
 
-Authentication:
+Navigate to:
+👉 [https://localhost:7097/swagger](https://localhost:7097/swagger)
 
-Generate a JWT token via your authentication endpoint (e.g., POST /api/auth/login).
-In Swagger UI, click Authorize and enter Bearer <your_jwt_token>.
+### 🔹 Authentication
 
+1. Generate a JWT token via:
 
-Payment Endpoint (POST /api/payment/create):
+   ```http
+   POST /api/auth/login
+   ```
+2. In **Swagger UI**, click **Authorize** and enter:
 
-Request Body:{
+   ```
+   Bearer <your_jwt_token>
+   ```
+
+### 🔹 Payment Endpoint
+
+**POST** `/api/payment/create`
+
+**Request Body:**
+
+```json
+{
   "BookingId": "booking_123",
   "PaymentMethodId": "pm_card_visa"
 }
+```
 
+* `PaymentMethodId` is optional.
+* Use Stripe test IDs like:
 
-Note: PaymentMethodId is optional. Omit it to receive a ClientSecret for client-side confirmation (e.g., via Stripe.js). Use Stripe test PaymentMethod IDs like pm_card_visa (success) or pm_card_authenticationRequired (3D Secure) (Stripe Testing).
+  * ✅ `pm_card_visa` → success
+  * ⚠️ `pm_card_authenticationRequired` → 3D Secure
 
+**Response (success):**
 
-Response (success):{
+```json
+{
   "ClientSecret": "pi_123_secret_456",
   "PaymentIntentId": "pi_123",
   "Status": "succeeded",
   "Errors": null
 }
+```
 
+### 🔹 Test Data
 
-Test Data:Insert a test booking in your database:INSERT INTO Bookings (BookingID, UserID, HotelID, TotalPrice, Status, BookingDate)
+Insert a test booking:
+
+```sql
+INSERT INTO Bookings (BookingID, UserID, HotelID, TotalPrice, Status, BookingDate) 
 VALUES ('booking_123', 'user_id_from_security_users', 'hotel_123', 100.50, 'Pending', GETDATE());
+```
 
-Replace user_id_from_security_users with a valid ApplicationUser ID matching the JWT.
+Replace `user_id_from_security_users` with a valid `ApplicationUser` ID.
 
+### 🔹 Frontend Integration (example)
 
-Frontend Integration (example):Use the Stripe Publishable Key for client-side confirmation:
+```javascript
 const stripe = await loadStripe('<your_stripe_publishable_key>');
+
 const result = await stripe.confirmCardPayment(clientSecret, {
   payment_method: {
     card: stripe.elements().create('card'),
     billing_details: { name: 'Test User' }
   }
 });
+```
 
+---
 
+## 📂 Project Structure
 
-Project Structure
+```
 EgyptTrip-API/
 ├── Api/
 │   ├── Controllers/
@@ -164,6 +252,11 @@ EgyptTrip-API/
 ├── README.md
 ├── .gitignore
 └── EgyptTrip.csproj
+```
 
-License
-MIT License
+---
+
+## 📜 License
+
+This project is licensed under the **Travelia Team License**.
+
