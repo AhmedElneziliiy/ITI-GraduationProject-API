@@ -1,8 +1,3 @@
-Perfect 👍 I’ll format your text into a **beautiful `README.md` layout** with bold titles, proper Markdown headings, lists, and code blocks so it looks professional on GitHub.
-
-Here’s the formatted version:
-
-````markdown
 # 🌍 EgyptTrip API
 
 A **RESTful API** built with **ASP.NET Core** to manage tourism bookings in Egypt.  
